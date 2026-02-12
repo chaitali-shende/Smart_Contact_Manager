@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>This is About page</h1>
+    <hr/>
+    <!-- Using fragment-->
+    <div class="host-tag" th:replace="${isLogin} ? ~{base :: parent(~{:: section})} : ~{base :: test(~{:: #not_logged_in})}">
+        <section>
+            <h1>User is Login</h1>
+            <h2>This is dynamic content</h2>
+            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Hic necessitatibus similique ab, ad soluta, eius molestiae obcaecati quis minima, dolore iusto ipsam consequatur voluptas repellendus at! Doloribus incidunt aliquid deserunt!</p>
+            <button>Click on dynamic content</button>
+        </section>
+        <section id="not_logged in">
+            <h1>User is not Logged in</h1>
+        </section>
+
+    </div>
+
+</body>
+
+</html>
