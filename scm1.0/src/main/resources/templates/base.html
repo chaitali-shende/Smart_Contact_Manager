@@ -1,10 +1,51 @@
-<div class="parent-fragment" th:fragment="parent(content)">
-    <h1>This is parent fragment</h1>
-    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Impedit, a sunt. Voluptatibus illum inventore vero fugiat. Laudantium, ipsum nesciunt. Cum cumque maxime quisquam repellat temporibus id labore totam earum voluptates!</p>
-    <div th:replace="${content}"></div>
-</div>
+<!DOCTYPE html>
+<html class="light" lang="en" th:fragment="parent(content,title,script)" xmlns:th="http://www.thymeleaf.org">
 
-<div th:fragment="test(content)">
-    <div th:replace="${content}"></div>
-    <h1>This is testing fragment</h1>
-</div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-th-replace="${title}">SCM</title>
+
+
+    <link rel="stylesheet" data-th-href="@{'/css/output.css'}" />
+
+    <link rel="stylesheet" data-th-href="@{'/css/style.css'}" />
+
+
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet" />
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer"
+    />
+</head>
+
+<body class="dark:bg-gray-900 bg-gray-100 dark:text-white">
+
+    <!--if user is logged in-->
+    <div th:if="${loggedInUser}">
+        <div data-th-replace="~{user/user_navbar::user-navbar}"></div>
+    </div>
+
+    <!--if user is not logged in-->
+    <div th:unless="${loggedInUser}">
+        <div data-th-replace="~{navbar :: navbar}"></div>
+    </div>
+
+    <!-- main content -->
+    <div class="p-4">
+        <section data-th-replace="${content}"></section>
+    </div>
+
+    <!-- <footer>
+        Footer: Smart Contact Manager
+    </footer> -->
+
+    <!-- flow bite content -->
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+
+    <script data-th-src="@{'/js/script.js'}">
+    </script>
+    <th:block data-th-replace="${script}"></th:block>
+</body>
+
+</html>

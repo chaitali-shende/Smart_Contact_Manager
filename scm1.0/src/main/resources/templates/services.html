@@ -1,22 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{})}">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
-    <title>Document</title>
+    <title>Services</title>
 </head>
 
 <body>
-    <h1>This is Services page</h1>
-    <hr/>
-    <!-- Using fragment-->
-    <div class="host-tag" th:insert="~{base :: parent(~{:: section})}">
-        <section>
-            <h1>This is Dynamic Services passed to base parent</h1>
-        </section>
+    <section id="content" class="min-h-screen w-full bg-gradient-to-br from-blue-700 to-indigo-800 py-16 px-6">
 
-    </div>
+        <div class="max-w-6xl mx-auto text-center">
+
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 text-blue-500">
+                Our Services
+            </h1>
+
+            <div class="text-lg mb-12 max-w-2xl mx-auto">
+                Secure Contact Management System provides secure and scalable solutions to manage contacts efficiently with modern authentication mechanisms.
+            </div>
+            <br>
+
+            <!-- Services Grid -->
+            <div class="grid gap-8 md:grid-cols-3">
+
+                <!-- Service 1 -->
+                <div class="bg-white text-gray-800 rounded-2xl shadow-xl p-8 hover:scale-105 transition duration-300">
+                    <h2 class="text-xl font-semibold mb-3">
+                        Secure Authentication
+                    </h2>
+                    <p>
+                        Integrated Spring Security with role-based access control to protect user data and ensure secure login.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-white text-gray-800 rounded-2xl shadow-xl p-8 hover:scale-105 transition duration-300">
+                    <h2 class="text-xl font-semibold mb-3">
+                        OAuth2 Integration
+                    </h2>
+                    <p>
+                        Enabled third-party login using OAuth2 to enhance accessibility and improve user experience.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-white text-gray-800 rounded-2xl shadow-xl p-8 hover:scale-105 transition duration-300">
+                    <h2 class="text-xl font-semibold mb-3">
+                        Contact Management
+                    </h2>
+                    <p>
+                        RESTful CRUD operations to efficiently create, update, view, and delete contacts.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
 
 </body>
 

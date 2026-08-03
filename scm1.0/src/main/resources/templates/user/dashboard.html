@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title data-th-text="${loggedInUser.name}+' | Dashboard'">
+        Dashboard Page
+    </title>
+</head>
+
+<body>
+    <div id="content" class="min-h-screen bg-gray-100">
+
+        <!-- Sidebar -->
+        <div th:if="${loggedInUser}">
+            <div data-th-replace="~{user/sidebar :: sidebar}"></div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="sm:pl-64 pt-20 px-8">
+
+            <!-- Header -->
+            <div class="flex justify-between items-center mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800">
+                        Dashboard
+                    </h1>
+                    <p class="text-gray-600">
+                        Welcome back,
+                        <span class="font-semibold text-blue-600" th:text="${loggedInUser.name}">User</span>
+                    </p>
+                </div>
+
+                <a href="/user/contacts/add" class="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition">
+                + Add Contact
+            </a>
+            </div>
+
+            <!-- Contact Table Preview -->
+            <div class="bg-white rounded-xl p-6 shadow-sm">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">
+                    Recent Contacts
+                </h2>
+
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="border-b">
+                            <th class="py-2">Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-gray-600">
+                        <tr class="border-b">
+                            <td class="py-2">John Doe</td>
+                            <td>john@email.com</td>
+                            <td>9876543210</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="py-2">Priya Sharma</td>
+                            <td>priya@email.com</td>
+                            <td>9123456780</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        console.log("this is dashboard page");
+    </script>
+
+</body>
+
+</html>

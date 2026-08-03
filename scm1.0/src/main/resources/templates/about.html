@@ -1,28 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=<device-width>, initial-scale=1.0">
-    <title>Document</title>
+    <title>About</title>
 </head>
 
 <body>
-    <h1>This is About page</h1>
-    <hr/>
-    <!-- Using fragment-->
-    <div class="host-tag" th:replace="${isLogin} ? ~{base :: parent(~{:: section})} : ~{base :: test(~{:: #not_logged_in})}">
-        <section>
-            <h1>User is Login</h1>
-            <h2>This is dynamic content</h2>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Hic necessitatibus similique ab, ad soluta, eius molestiae obcaecati quis minima, dolore iusto ipsam consequatur voluptas repellendus at! Doloribus incidunt aliquid deserunt!</p>
-            <button>Click on dynamic content</button>
-        </section>
-        <section id="not_logged in">
-            <h1>User is not Logged in</h1>
-        </section>
+    <div id="content" class="min-h-screen w-full bg-gradient-to-br flex items-center justify-center">
+
+        <div class="bg-white bg-opacity-10 backdrop-blur-lg rounded-2xl shadow-2xl p-10 max-w-3xl w-full text-center">
+
+            <h1 class="text-4xl md:text-5xl font-bold mb-6 text-blue-500">
+                About Secure Contact Management System
+            </h1>
+
+            <p class="text-lg mb-6 leading-relaxed">
+                Smart Contact Manager is a secure and scalable web application built using Spring Boot. <br>It allows users to manage contacts efficiently with authentication, role-based access control, and OAuth2 login integration.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-6 mt-8">
+
+                <div class="p-5 bg-white bg-opacity-20 rounded-xl">
+                    <h3 class="font-semibold text-xl mb-2">Secure</h3>
+                    <p class="text-sm">Spring Security with role-based authentication.</p>
+                </div>
+
+                <div class="p-5 bg-white bg-opacity-20 rounded-xl">
+                    <h3 class="font-semibold text-xl mb-2">Cloud Ready</h3>
+                    <p class="text-sm">OAuth2 integration for third-party login.</p>
+                </div>
+
+                <div class="p-5 bg-white bg-opacity-20 rounded-xl">
+                    <h3 class="font-semibold text-xl mb-2">Scalable</h3>
+                    <p class="text-sm">Layered architecture using MVC pattern.</p>
+                </div>
+
+            </div>
+
+        </div>
 
     </div>
+
+    <script>
+        console.log("about page");
+        console.log("second about page");
+    </script>
 
 </body>
 

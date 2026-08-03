@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" th:replace="~{base :: parent(~{::#content},~{::title},~{::script})}">
+
+<head>
+    <title>Signup</title>
+</head>
+
+<body>
+    <div id="content">
+
+        <!-- Card -->
+
+        <div class="flex justify-center px-4 py-10 mt-5">
+            <div class="w-full max-w-md md:max-w-xl lg:max-w-2xl">
+
+                <!-- Card -->
+                <div class="bg-white dark:bg-blue-900 
+                            border-blue-200 dark:border-blue-700
+                            border-t-8 border-blue-700
+                            rounded-lg shadow-md 
+                            p-6 transition hover:shadow-lg">
+
+                    <div data-th-replace="message::messagebox"></div>
+
+                    <h5 class="mb-3 text-2xl font-semibold text-gray-800 dark:text-white">
+                        Signup Here
+                    </h5>
+
+                    <p class="mb-6 text-gray-500">
+                        Start managing contacts on cloud...
+                    </p>
+
+                    <!-- This is our Form -->
+                    <form data-th-action="@{'/do-register'}" method="post" data-th-object="${userForm}" class="mt-5" novalidate>
+
+                        <!-- Name -->
+                        <div>
+                            <label for="name" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Name
+                            </label>
+                            <input th:field="*{name}" type="text" id="name" class="w-full px-3 py-2 border border-gray-300 rounded-md
+                                       focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter Your Name" required />
+
+                            <p data-th-if="${#fields.hasErrors('name')}" data-th-errors="*{name}" class="text-red-800 px-1 py-2">Name is Required</p>
+                        </div>
+
+                        <!-- Email -->
+                        <div>
+                            <label for="email" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Email
+                            </label>
+                            <input data-th-field="*{email}" type="email" id="email" class="w-full px-3 py-2 border border-gray-300 rounded-md
+                                       focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Eg: name@gmail.com" required />
+                            <p data-th-if="${#fields.hasErrors('email')}" data-th-errors="*{email}" class="text-red-800 px-1 py-2">Email is Required</p>
+                        </div>
+
+                        <!-- Password -->
+                        <div>
+                            <label for="password" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Password
+                            </label>
+                            <input data-th-field="*{password}" type="password" id="password" class="w-full px-3 py-2 border border-gray-300 rounded-md
+                                       focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Enter Password" required />
+                            <p data-th-if="${#fields.hasErrors('password')}" data-th-errors="*{password}" class="text-red-800 px-1 py-2">Password is Required</p>
+                        </div>
+
+                        <!-- Contact -->
+                        <div>
+                            <label for="phone" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Contact Number
+                            </label>
+                            <input data-th-field="*{phoneNumber}" type="text" id="phone" class="w-full px-3 py-2 border border-gray-300 rounded-md
+                                       focus:outline-none focus:ring-2 focus:ring-blue-500" required />
+                            <p data-th-if="${#fields.hasErrors('phoneNumber')}" data-th-errors="*{phoneNumber}" class="text-red-800 px-1 py-2">Phone Number is Required</p>
+                        </div>
+
+                        <!-- About -->
+                        <div>
+                            <label for="about" class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                                Write something about yourself
+                            </label>
+                            <textarea data-th-field="*{about}" id="about" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md
+                                       focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Write here.."></textarea>
+                            <p data-th-if="${#fields.hasErrors('about')}" data-th-errors="*{about}" class="text-red-800 px-1 py-2">About is Required</p>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="flex justify-center space-x-4 pt-4">
+
+                            <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-md
+                                       hover:bg-gray-700 dark:bg-blue-700 dark:hover:bg-blue-600
+                                       transition">
+                                Signup
+                            </button>
+
+                            <button type="reset" class="px-4 py-2 bg-orange-500 text-white rounded-md
+                                       hover:bg-orange-100 transition">
+                                Reset
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script>
+        console.log("Signup page");
+    </script>
+
+</body>
+
+</html>
